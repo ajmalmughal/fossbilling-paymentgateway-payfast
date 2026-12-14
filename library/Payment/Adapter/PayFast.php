@@ -98,8 +98,8 @@ class Payment_Adapter_PayFast implements FOSSBilling\InjectionAwareInterface
                 . 'make sure your server is reachable over HTTPS and that ipn.php is not blocked by a firewall or rate limiter.',
             'logo' => [
                 'logo' => 'payfast.png',
-                'height' => '40px',
-                'width' => '133px',
+                'height' => '36px',
+                'width' => '142px',
             ],
             'form' => [
                 'merchant_name' => [
