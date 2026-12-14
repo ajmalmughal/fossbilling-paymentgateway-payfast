@@ -31,7 +31,7 @@ The customer never enters card data on your site, and the secured key never leav
 
 1. Copy the file to your FOSSBilling folder, keeping the path:
    `library/Payment/Adapter/PayFast.php`
-2. Add the PayFast logo as `library/Payment/Adapter/payfast.png` (not included: use the official logo, with PayFast's permission). Without it FOSSBilling shows a generic card icon.
+2. Copy the PayFast logo `library/Payment/Adapter/payfast.png` next to it. Without it FOSSBilling shows a generic card icon. The logo is PayFast's trademark and is included with PayFast's permission.
 3. Admin panel → **System → Payment gateways** → find **PayFast** under "Available" → **Install**/enable.
 4. Open the gateway and fill in:
    - **Merchant name** (shown on PayFast's page)
