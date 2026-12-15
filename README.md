@@ -64,7 +64,7 @@ PayFast test card: `5123 4500 0000 0008`, expiry `01/39`, CVV `100`.
 - `TXNAMT`, `BASKET_ID` and `CURRENCY_CODE` are bound to the access token and must not change. PayFast recommends checking basket ID, amount, currency and status against the stored order before marking it paid. The adapter does this (Strict amount check, currency check, invoice looked up from the basket ID).
 - Field meanings: `merchant_amount` = amount originally submitted by the merchant, `transaction_amount` = amount processed, `amount` = amount returned in the response, `discounted_amount` = merchant discount. For converted payments PayFast defines no universal rule, so the adapter checks `merchant_amount` against the invoice total and keeps PayFast's reported figure in the transaction note.
 - Only `000` / `00` is success; every other code is unsuccessful. The browser return can carry fewer fields than the server notification (the cancel redirect has no hash), which the adapter records as an unverified note without changing any money.
-- Saved-card / recurring payments need commercial approval from PayFast's Business Team. PayFast has approved this only for large merchants. PayFast also told us that recurring billing does not create a new token and cannot do 3DS (2FA) authentication on the card, so 3DS is disabled when recurring is enabled. Refunds are done in the PayFast Merchant Portal; there is no refund API.
+- Saved-card / recurring payments need commercial approval from PayFast's Business Team. PayFast has approved this only for large merchants. Refunds are done in the PayFast Merchant Portal; there is no refund API.
 
 ## Server checklist
 - `ipn.php` must be reachable from the internet over HTTPS and must **not** be rate-limited or blocked (PayFast stops retrying after a 404/429).
@@ -80,7 +80,7 @@ These are not stated in the integration guides, so the adapter is written to wor
 4. Exact meaning of `amount`, `transaction_amount`, `merchant_amount` and `discounted_amount` in the IPN. The adapter uses `amount`, then falls back to the other two. If PayFast reports a net/discounted figure there, use **Relaxed** amount verification.
 
 ## Not in v1.0
-Recurring/tokenised card charging. This is subject to PayFast's approval, which they grant to large merchants only, and it removes 3DS from those payments, so it is deliberately not implemented. FOSSBilling renewals create invoices that the customer pays with full 3DS, or from wallet credit.
+Recurring billing. The FOSSBilling gateway does not support recurring billing at the moment, and this README will be updated once it is available. Recurring billing is subject to PayFast's approval, which they have granted to large merchants only. Until then, FOSSBilling renewals create invoices that the customer pays through PayFast or from wallet credit.
 
 Refunds through PayFast's API are also not included, because PayFast has no refund API. Refund in the PayFast Merchant Portal, then record it in FOSSBilling.
 
